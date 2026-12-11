@@ -1,0 +1,58 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "DevOps Dashboard";
+    var appVersion = "1.0.0";
+    var environment = "Development";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center">
+        <h1 class="display-4 text-primary">
+            DevOps Demo Application
+        </h1>
+
+        <p class="lead">
+            ASP.NET Core Razor Pages | Jenkins CI/CD Project
+        </p>
+
+        <hr />
+    </div>
+
+    <div class="card shadow mt-4">
+        <div class="card-header bg-primary text-white">
+            Application Information
+        </div>
+
+        <div class="card-body">
+
+            <h4>Application Name: DevOpsDemoApp</h4>
+
+            <h5>
+                Application Version:
+                <span class="badge bg-success">
+                    @appVersion
+                </span>
+            </h5>
+
+            <h5>
+                Environment:
+                <span class="badge bg-info text-dark">
+                    @environment
+                </span>
+            </h5>
+
+            <h5>Framework: .NET 10</h5>
+
+            <h5>CI/CD Tool: Jenkins</h5>
+
+        </div>
+    </div>
+
+    <div class="alert alert-success mt-4 text-center">
+        Application is running successfully!
+    </div>
+
+</div>
