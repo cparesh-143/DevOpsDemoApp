@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+    environment {
+        DOTNET_CLI_HOME="c:\\Program files\\dotnet"
+
+    }
+
+    stages {
+        stage("checkout") {
+            steps {
+                checkout scm
+            }
+        }
+        Stage("Restore") {
+            steps {
+                bat "dotnet restore"
+            }
+            
+        }
+        stage("Build") {
+            steps {
+                bat "dotnet build --configuration release"
+            }
+        }
+        stage("Test") {
+           steps {
+            //bat "dotnet test --no--restore --configuration release"
+            echo "This is testing stage & Skipped for now"
+           } 
+
+        }
+        stage("Publish") {
+            steps {
+                bat "dotnet publish --no--restore --configuration Release --output=.\\publish"
+            }
+        }
+    }
+}
